@@ -12,6 +12,7 @@ A full-stack personal finance management app to track expenses, loans, EMIs, cre
 | Database | PostgreSQL (Supabase)                   |
 | Frontend | React 18, Vite                          |
 | API      | REST — Axios                            |
+| AI Chat  | Groq API (Llama 3.1)                    |
 
 ---
 
@@ -24,6 +25,7 @@ A full-stack personal finance management app to track expenses, loans, EMIs, cre
   - Auto-settle when fully paid
   - Live accrued interest based on start date
 - **Interest Calculator** — compare simple vs compound interest; pick a start date to auto-fill tenure
+- **AI Finance Assistant** — floating chat widget powered by Groq (Llama 3.1); answers questions about your expenses, loans, and financial summary using live DB data
 
 ---
 
@@ -82,6 +84,9 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 server.port=8080
+
+# Groq API key — get a free key at https://console.groq.com
+groq.api-key=gsk_YOUR_GROQ_API_KEY
 ```
 
 > This file is in `.gitignore` — never commit it.
@@ -130,6 +135,7 @@ App will be available at `http://localhost:5173`
 | POST   | /api/v1/payments                  | Log a payment                |
 | DELETE | /api/v1/payments/{id}             | Delete a payment             |
 | POST   | /api/v1/calculator/interest       | Calculate interest           |
+| POST   | /api/v1/chat                      | AI chat with financial context |
 
 ---
 
@@ -147,6 +153,7 @@ App will be available at `http://localhost:5173`
    SPRING_DATASOURCE_USERNAME=postgres
    SPRING_DATASOURCE_PASSWORD=...
    SPRING_JPA_HIBERNATE_DDL_AUTO=update
+   GROQ_API_KEY=gsk_...
    ```
 
 ### Frontend → Vercel
