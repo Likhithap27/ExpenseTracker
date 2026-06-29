@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import ChatWidget from './ChatWidget'
 
 const NAV_ITEMS = [
   {
@@ -196,6 +197,8 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+
+      <ChatWidget />
     </div>
   )
 }
